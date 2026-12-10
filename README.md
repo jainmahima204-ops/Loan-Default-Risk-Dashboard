@@ -128,5 +128,5 @@ The dashboard includes:
 
 Mahima
 Aspiring Data Analyst | SQL, Power BI, DAX, Excel
-LinkedIn: add-your-link-here
-GitHub: add-your-link-here
+LinkedIn: https://www.linkedin.com/in/mahima-jain-29a35a2b1/
+
