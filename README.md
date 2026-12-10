@@ -1,95 +1,132 @@
-# Loan Default Risk Analysis
+
+# Loan Default Risk Analysis | SQL, Power BI, DAX
 
 ## Project Overview
 
-This project focuses on analyzing loan default risk using SQL and Microsoft Power BI. The objective is to identify patterns in borrower characteristics, loan purposes, credit scores, debt-to-income (DTI) ratios, and employment status that may influence loan defaults.
+This project analyzes loan default risk using MySQL and Microsoft Power BI. It finds which borrower and loan details (credit score, debt-to-income ratio, loan purpose, employment status and years of employment) are linked to loan defaults. The results are shown in an interactive dashboard with recommendations for safer lending.
 
-The project combines SQL-based data analysis with an interactive Power BI dashboard to generate meaningful business insights and support data-driven lending decisions.
+## Dashboard Preview
 
-## Tools & Technologies
+![Loan Default Risk Dashboard](Loan_Default_Dashboard.png)
 
-- Microsoft Excel – Data Sources
-- MySQL – Data Querying and Analysis
-- Power BI – Data Visualization and Dashboard Development
-- DAX – KPI Calculations
-- Power Query – Data Transformation
-- GitHub – Project Documentation and Version Control
+## Quick Facts
 
-## Dataset Information
+- Total loan applications analyzed: 601
+- Total defaults: 146
+- Overall default rate: 24%
+- Average CIBIL score: 705
+- Average income: 64.47K
+- Average loan amount: 22.15K
 
-The project uses three Excel data sources:
+## Objective
 
-1. loan_applications.xlsx
-2. borrower_profiles.xlsx
-3. financial_loan.xlsx
+To find the main factors behind loan defaults and suggest simple approval rules that reduce lending risk.
 
-These datasets contain information related to loan applications, borrower profiles, and financial loan details.
+## Tools and Technologies
 
-## SQL Analysis
+- MySQL: data querying and analysis
+- Power BI: dashboard and data visualization
+- DAX: KPI and measure calculations
+- Power Query: data cleaning and transformation
+- Microsoft Excel: source data preparation
+- GitHub: project documentation
 
-SQL was used to perform exploratory data analysis and investigate key factors associated with loan defaults.
+## Skills Demonstrated
 
-Key SQL operations include:
+- SQL: JOIN, CASE WHEN, GROUP BY, ORDER BY, SUM, COUNT, AVG, MIN, MAX
+- Data cleaning and transformation
+- Data modeling with three related tables
+- DAX measures and KPI development
+- Dashboard design and data visualization
+- Exploratory data analysis and business insights
 
-- SELECT statements
-- Aggregate Functions (SUM, COUNT, AVG, MIN, MAX)
-- JOIN operations
-- CASE statements
-- GROUP BY and ORDER BY
-- Data categorization and default rate calculations
+## Dataset
 
-### Business Questions Explored Using SQL
+The source data was prepared in Excel. CSV copies are included in this repository. The tables are connected using the borrower_id column.
+
+- loan_applications.csv: loan amount, loan purpose, DTI ratio and default status
+- borrower_profiles.csv: credit score, employment status and years employed
+- financial_loan.csv: additional loan information
+
+## Files in This Repository
+
+- README.md: project documentation
+- loan_default_risk_analysis.sql: all SQL queries
+- LOAN DEFAULT RISK ANALYSIS SQL PART.docx: SQL queries with results
+- Loan_Default_Risk_Dashboard.pbix: Power BI dashboard file
+- Loan_Default_Dashboard.png: dashboard screenshot
+- loan_applications.csv, borrower_profiles.csv, financial_loan.csv: datasets
+
+## Questions Answered Using SQL
 
 1. What is the overall loan default rate?
-2. How does the default rate vary across credit score ranges?
-3. Is there a relationship between DTI ratio and loan default risk?
+2. How does the default rate change across credit score ranges?
+3. Is there a relationship between DTI ratio and default risk?
 4. Which loan purposes have the highest default rates?
 5. Does the average loan amount differ between defaulted and non-defaulted loans?
-6. How does employment status affect loan default risk?
+6. How does employment status affect default risk?
 7. How do years of employment affect default risk?
 
-## Power BI Dashboard KPIs
+## Power BI Dashboard
 
-- Total Loans: 601
-- Total Defaults: 146
-- Default Percentage: 24%
-- Average CIBIL Score: 705
-- Average Income: 64.47K
-- Average Loan Amount: 22.15K
+DAX measures created: Total Loan, Total Default, Default Percentage, Average Income, Average Loan Amount.
 
-## Key Business Insights
+The dashboard includes:
 
-1. Wedding loans have the highest default rate at 32%.
-2. Borrowers with a DTI ratio of 80–100 show the highest default rate at 36%.
-3. Part-time employees have the highest default rate at 28%.
-4. The 520–599 credit score bucket has the highest default rate.
-5. Higher DTI ratios are associated with increased loan default risk.
-6. The dashboard compares average loan amounts between defaulted and non-defaulted customers.
+- KPI cards for loans, defaults, default percent, CIBIL score, income and loan amount
+- Default rate by loan purpose
+- Default rate by DTI ratio
+- Default rate by employment status
+- Default rate by credit score range
+- Default rate by years of employment
+- Default rate by average loan amount
 
-## Dashboard Features
+## Key Insights
 
-- Loan Default KPIs
-- Default Rate by Loan Purpose
-- Default Rate by DTI Ratio
-- Default Rate by Employment Status
-- Default Rate by Credit Score
-- Default Rate by Employment Year
-- Default Rate by Average Loan Amount
+- Wedding loans have the highest default rate at 32%.
+- Default rate jumps from 25% (DTI 40-59) to 36% (DTI 60 and above).
+- The 520-599 credit score band has the highest default rate.
+- Part-time employees have the highest default rate among employment types at 28%.
+- Borrowers with less than 2 years of employment default more often.
+- Average loan amount is similar for defaulted and non-defaulted loans, so it is a weak predictor on its own.
 
-## Project Folder Structure
+## Business Recommendations
 
-- Data/ – Excel source files
-- SQL/ – SQL queries used for analysis
-- Dashboard/ – Power BI dashboard file
-- Screenshots/ – Dashboard screenshots
-- README.md – Project documentation
+1. Set a maximum DTI cutoff of 50% for loan approval.
+2. Apply stricter checks to borrowers with a credit score of 520-599.
+3. Review wedding loans more closely because of their high default rate.
+4. Set a minimum employment tenure for approval.
+5. Do not judge risk by loan amount alone. Combine it with DTI, credit score and employment details.
 
-## Conclusion
+## Data Dictionary
 
-This project demonstrates the use of SQL and Power BI to analyze loan default patterns, identify borrower risk factors, and transform raw data into meaningful business insights.
+- borrower_id: unique borrower ID used to join tables
+- loan_id: unique loan ID
+- loan_amount: amount of the loan
+- loan_purpose: reason for the loan
+- dti_ratio: debt-to-income ratio
+- interest_rate: interest rate of the loan
+- defaulted: 1 means defaulted, 0 means not defaulted
+- credit_score: borrower CIBIL score
+- employment_status: full-time, part-time, self-employed, contract or retired
+- years_employed: years the borrower has been employed
 
-It showcases practical skills in data querying, data analysis, data transformation, KPI development, and business intelligence reporting.
+## How to Use This Project
+
+1. Download or clone this repository.
+2. Open Loan_Default_Risk_Dashboard.pbix in Power BI Desktop to explore the dashboard.
+3. To rerun the analysis, import the three CSV files into MySQL and run loan_default_risk_analysis.sql.
+
+## Limitations and Next Steps
+
+- The dataset has only 601 records, so results may not apply to larger portfolios.
+- The findings show patterns, not proof of cause.
+- Next step: build a default prediction model in Python.
+- Next step: add filters (slicers) and a risk score to the dashboard.
 
 ## Author
 
 Mahima
+Aspiring Data Analyst | SQL, Power BI, DAX, Excel
+LinkedIn: add-your-link-here
+GitHub: add-your-link-here
