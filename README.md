@@ -7,7 +7,7 @@ This project analyzes loan default risk using MySQL and Microsoft Power BI. It f
 
 ## Dashboard Preview
 
-![Loan Default Risk Dashboard](Loan_Default_Dashboard.png)
+![Loan Default Risk Dashboard](Dashboard_Overview.png)
 
 ## Quick Facts
 
